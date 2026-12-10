@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://savesuppliers.github.io/sitemap.xml

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Supplier Ledger",
+    "slug": "supplier-ledger",
+    "description": "Keep supplier transactions and balances organized."
+  },
+  {
+    "name": "Invoice Maker",
+    "slug": "invoice-maker",
+    "description": "Create and organize invoices for your business."
+  },
+  {
+    "name": "Stock Tracker",
+    "slug": "stock-tracker",
+    "description": "Track inventory and keep stock records up to date."
+  }
+]

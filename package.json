@@ -1,0 +1,1 @@
+{"name":"save-suppliers","private":true,"type":"module","scripts":{"build":"node build.mjs","verify":"node verify.mjs"}}
