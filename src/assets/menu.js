@@ -1,6 +1,6 @@
 const toggle = document.querySelector('.toggle');
 const navigation = document.querySelector('#primary');
-const mobile = matchMedia('(max-width:38rem)');
+const mobile = matchMedia('(max-width:45rem)');
 
 function setExpanded(expanded) {
   navigation.hidden = !expanded;

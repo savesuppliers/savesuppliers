@@ -18,21 +18,36 @@ const support = '<address>' + email + '<br>' + phone + '</address>';
 const developer = '<address><strong>' + escape(site.developer) + '</strong><br>' +
   escape(site.address) + '<br>' + email + '<br>' + phone + '</address>';
 const nav = [['/', 'Home'], ['/apps/', 'Apps'], ['/about/', 'About'], ['/contact/', 'Contact']];
-const cards = list => '<div class="grid">' + list.map(app =>
-  '<article class="card"><h3>' + local('/apps/' + app.slug + '/', app.name) +
-  '</h3><p>' + escape(app.description) + '</p></article>'
+const appLink = app => path('/apps/' + app.slug + '/');
+const mark = (app, index) => '<span class="app-mark tone-' + index % 3 + '" aria-hidden="true">' +
+  escape(app.name.split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('')) + '</span>';
+const cards = list => '<div class="grid">' + list.map((app, index) =>
+  '<article class="card"><div class="card-art tone-' + index % 3 + '">' + mark(app, index) + '</div>' +
+  '<div class="card-copy"><h3>' + escape(app.name) + '</h3><p>' + escape(app.description) +
+  '</p>' + link(appLink(app), 'View details ↗') + '</div></article>'
 ).join('') + '</div>';
 const button = (url, label) => '<a class="button" href="' + escape(url) + '">' + escape(label) + '</a>';
+const showcase = apps.length ? '<aside class="showcase" aria-labelledby="showcase-title"><h2 id="showcase-title">App highlights</h2>' +
+  apps.slice(0, 2).map((app, index) => '<a class="spotlight" href="' + appLink(app) + '">' + mark(app, index) +
+    '<span><strong>' + escape(app.name) + '</strong><span class="summary">' + escape(app.description) +
+    '</span></span><span aria-hidden="true">↗</span></a>').join('') + '</aside>' : '';
 const pages = [
   ['/', site.brand, 'Browse tools for supplier records, invoicing and stock tracking.',
-    '<section class="hero"><h1>' + escape(site.brand) + '</h1><p>Explore tools for managing supplier records, invoices and inventory.</p>' +
-    button(path('/apps/'), 'Browse apps') + '</section><section><h2>Featured apps</h2>' + cards(apps.slice(0, 3)) + '</section>'],
+    '<section class="hero"><div><h1>From suppliers<br>to <em>stock.</em></h1>' +
+    '<p>Explore apps for managing supplier records, invoices and inventory.</p><div class="actions">' +
+    button(path('/apps/'), 'Explore apps ↗') + local('/about/', 'Meet the developer') + '</div></div>' + showcase +
+    '</section><section class="section"><div class="section-head"><h2>Featured apps</h2>' + local('/apps/', 'See all apps ↗') +
+    '</div>' + cards(apps.slice(0, 3)) + '</section><section class="info-band"><div><h2>About the developer</h2>' + developer +
+    '</div><div><h2>Privacy and support</h2><p>Find the privacy policy or get help with an app.</p><div class="actions">' + privacy +
+    local('/contact/', 'Contact support ↗') + '</div></div></section>'],
   ['/apps/', 'Apps', 'Browse the SAVE SUPPLIERS app directory.', '<h1>Apps</h1>' + cards(apps)],
   ['/about/', 'About', 'About SAVE SUPPLIERS and its developer.',
-    '<h1>About</h1><p>SAVE SUPPLIERS is an app directory for everyday business tasks.</p><h2>About the developer</h2>' + developer],
+    '<h1>About</h1><p>SAVE SUPPLIERS is an app directory for everyday business tasks.</p>' +
+    '<section class="info-band"><div><h2>About the developer</h2>' + developer + '</div><div><h2>Support</h2>' +
+    support + '<p>' + privacy + '</p></div></section>'],
   ['/contact/', 'Contact', 'Contact SAVE SUPPLIERS for support.',
-    '<h1>Contact</h1><section><h2>Support</h2>' + support + '</section><section><h2>About the developer</h2>' + developer +
-    '</section><p>' + privacy + '</p>'],
+    '<h1>Contact</h1><div class="info-band"><section><h2>Support</h2>' + support + '<p>' + privacy +
+    '</p></section><section><h2>About the developer</h2>' + developer + '</section></div>'],
   ['/privacy/', 'Privacy', 'Find the SAVE SUPPLIERS Privacy Policy.',
     '<h1>Privacy</h1><p>Read the developer’s ' + privacy + '.</p><p>For privacy questions, contact ' + email + '.</p>'],
   ['/terms/', 'Terms', 'Find terms information for the SAVE SUPPLIERS app directory.',
@@ -67,10 +82,11 @@ function render(route, title, description, body) {
     '<link rel="icon" type="image/svg+xml" href="' + path('/assets/icon.svg') + '">' +
     '<link rel="stylesheet" href="' + path('/assets/style.css') + '">' +
     '<script defer src="' + path('/assets/menu.js') + '"></script></head><body>\n' +
-    '<header class="bar"><div class="wrap"><a class="brand" href="' + path('/') + '">' + escape(site.brand) + '</a>' +
+    '<a class="skip" href="#main">Skip to content</a><header class="bar"><div class="wrap"><a class="brand" href="' + path('/') + '">' + '<span class="brand-mark" aria-hidden="true">SS</span>' + escape(site.brand) + '</a>' +
     '<button class="toggle" aria-controls="primary" aria-expanded="false">Menu</button>' +
-    '<nav id="primary" class="nav" aria-label="Main">' + nav.map(([url, label]) => local(url, label)).join('') + '</nav>' +
-    '</div></header>\n<main class="wrap">' + body + '</main>\n' +
+    '<nav id="primary" class="nav" aria-label="Main">' + nav.map(([url, label]) => route === url
+      ? '<a aria-current="page" href="' + path(url) + '">' + label + '</a>' : local(url, label)).join('') + '</nav>' +
+    '</div></header>\n<main id="main" class="wrap" tabindex="-1">' + body + '</main>\n' +
     '<footer><div class="wrap grid"><div><strong>' + escape(site.brand) + '</strong><p>' +
     privacy + ' · ' + local('/terms/', 'Terms') + '</p></div><div><strong>Support</strong>' + support +
     '</div><div><strong>About the developer</strong>' + developer + '</div></div></footer>\n</body></html>\n';
