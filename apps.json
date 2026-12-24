@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "smallify",
+    "name": "Compress Image Size: Smallify",
+    "category": "Photography",
+    "description": "Resize, compress and convert your images.",
+    "package": "com.smallify.imagecompressor",
+    "privacy": "https://ftpvtlimited.github.io/smallify/privacy/",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZKG5GWam9b2TaC8xK92CpVec51_beo52IH6RMYbRH9dE9iVx2HbDRaWrw0Ls7XQdYAq9zZ95na-IZY5y3z9zYP2MQqIek=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.smallify.imagecompressor"
+  },
+  {
+    "slug": "number-swipe",
+    "name": "Number Swipe",
+    "category": "Puzzle",
+    "description": "Merge number tiles and reach your target.",
+    "package": "com.numberingsdinf.numberswipe",
+    "privacy": "https://kcorporation70.blogspot.com/2026/09/privacy-policy.html",
+    "icon": "https://play-lh.googleusercontent.com/XOj_nE5oFijaq_t_xAknxsRxSMHVwemKUpbBA_sW6jNlP_RfqvDXMYeLdLy4NvMWtg8Q-zL93LZ3TqTMbHXk=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.numberingsdinf.numberswipe"
+  },
+  {
+    "slug": "clapecho",
+    "name": "ClapEcho: Find My Phone",
+    "category": "Tools",
+    "description": "Find your nearby phone with a clap and an alarm.",
+    "package": "com.claptofind.phonefinder.findmyphone",
+    "privacy": "https://sites.google.com/view/claptofindmymobile/home",
+    "icon": "https://play-lh.googleusercontent.com/nBTSpEhSC1uL-wPrGdrN-2ILc6d7EO86jO1145Z-Q6eTrZ9hrnfaCCJpch6Q0hrrnUaYGpDxQmy9VzruefhZiA=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.claptofind.phonefinder.findmyphone"
+  },
+  {
+    "slug": "smart-update",
+    "name": "Smart Software Update Checker",
+    "category": "Tools",
+    "description": "Check app updates and explore device information.",
+    "package": "com.smartupdate.app.manager.scanner",
+    "privacy": "https://sites.google.com/view/smart-software-update/home",
+    "icon": "https://play-lh.googleusercontent.com/n6vo69HbXovIaPvekrEIHUdmawq6oI8TNjc7oxXRNuv0eFMWJBZCDDMTEWxZRmguJThWtRFvr5bHzax-EQLI=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.smartupdate.app.manager.scanner"
+  },
+  {
+    "slug": "pawbar",
+    "name": "Pawbar: Emoji Battery & Pets",
+    "category": "Personalization",
+    "description": "Customize your status bar with emojis and screen pets.",
+    "package": "com.pawbar.emojibattery",
+    "privacy": "https://sites.google.com/view/emoji-battery-pets/home",
+    "icon": "https://play-lh.googleusercontent.com/0weaNk1kPFM42evrkAxWCksC6xeymqrUp3R4LNO8IA9h4c1NIfIw3vyh4UfXQhfgG0kDuzvehltZngTgy9Ppjw=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.pawbar.emojibattery"
+  },
+  {
+    "slug": "dialsync",
+    "name": "Wear OS Watch Faces: DialSync",
+    "category": "Personalization",
+    "description": "Browse watch faces and send your chosen dial to Wear OS.",
+    "package": "com.dialsync.watchfaces",
+    "privacy": "https://sites.google.com/view/dialsync-watchfaces-privacy",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbQSxyNQfw7t7zwJ2Y2wJHeW7t9Gb1b63xyjVVOZJuTrYVRaSlFy6nvTLqp9pKR7FrYeDTJOXPAJxDE0-95mP2N-yBpY51u=w240-h480",
+    "play": "https://play.google.com/store/apps/details?id=com.dialsync.watchfaces"
+  }
+]
