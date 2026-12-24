@@ -58,5 +58,38 @@
     "privacy": "https://sites.google.com/view/dialsync-watchfaces-privacy",
     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbQSxyNQfw7t7zwJ2Y2wJHeW7t9Gb1b63xyjVVOZJuTrYVRaSlFy6nvTLqp9pKR7FrYeDTJOXPAJxDE0-95mP2N-yBpY51u=w240-h480",
     "play": "https://play.google.com/store/apps/details?id=com.dialsync.watchfaces"
+  },
+  {
+    "slug": "clapecho-paid",
+    "name": "ClapEcho: Find Phone by Clap",
+    "category": "Tools",
+    "description": "Find your nearby phone with a clap and an alarm. Paid, advertisement-free edition.",
+    "package": "",
+    "privacy": "",
+    "icon": "https://play-lh.googleusercontent.com/nBTSpEhSC1uL-wPrGdrN-2ILc6d7EO86jO1145Z-Q6eTrZ9hrnfaCCJpch6Q0hrrnUaYGpDxQmy9VzruefhZiA=w240-h480",
+    "play": "",
+    "policy_file": "clapecho-paid/privacy/policy.md"
+  },
+  {
+    "slug": "phone-software-update",
+    "name": "Phone Software Update Check",
+    "category": "Tools",
+    "description": "Check app updates and explore device information. Paid, advertisement-free edition.",
+    "package": "",
+    "privacy": "",
+    "icon": "https://play-lh.googleusercontent.com/n6vo69HbXovIaPvekrEIHUdmawq6oI8TNjc7oxXRNuv0eFMWJBZCDDMTEWxZRmguJThWtRFvr5bHzax-EQLI=w240-h480",
+    "play": "",
+    "policy_file": "phone-software-update/privacy/policy.md"
+  },
+  {
+    "slug": "pawbar-paid",
+    "name": "Pawbar: Battery Emoji Themes",
+    "category": "Personalization",
+    "description": "Customize your status bar with emojis and screen pets. Paid, advertisement-free edition.",
+    "package": "",
+    "privacy": "",
+    "icon": "https://play-lh.googleusercontent.com/0weaNk1kPFM42evrkAxWCksC6xeymqrUp3R4LNO8IA9h4c1NIfIw3vyh4UfXQhfgG0kDuzvehltZngTgy9Ppjw=w240-h480",
+    "play": "",
+    "policy_file": "pawbar-paid/privacy/policy.md"
   }
 ]
