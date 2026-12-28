@@ -127,5 +127,18 @@
     "play": "",
     "label": "LC",
     "policy_file": "look-check/privacy/policy.html"
+  },
+  {
+    "slug": "smallify-pro",
+    "name": "Reduce Image Size: Smallify",
+    "category": "Photography",
+    "description": "Compress, resize, convert and crop photos, compress videos, create PDFs and remove photo metadata. Paid edition.",
+    "package": "",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "SM",
+    "email": "supplierssave@gmail.com",
+    "policy_file": "smallify-pro/privacy/policy.html"
   }
 ]

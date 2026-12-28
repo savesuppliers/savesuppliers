@@ -22,7 +22,7 @@ grid='<div class="grid" id="catalog">'+''.join(map(card,apps))+'</div>'
 page('index.html','Home','<section class="hero"><span class="eyebrow">APPS • GAMES • EVERYDAY TOOLS</span><h1>Smart apps for<br>everyday life.</h1><p>Discover practical tools, creative personalization and fun games from SAVE SUPPLIERS.</p><a class="btn" href="@/apps/">Explore our apps</a></section><h2>Explore our collection</h2>'+grid)
 page('apps/index.html','All apps','<h1>Our apps</h1><label for="search">Find an app</label><br><input id="search" type="search" placeholder="Search apps or categories">'+grid+'''<p id="empty" hidden>No matching apps.</p><script>document.getElementById('search').addEventListener('input',e=>{let n=0;document.querySelectorAll('.card').forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(e.target.value.toLowerCase());c.style.display=c.hidden?'none':'';if(!c.hidden)n++});document.getElementById('empty').hidden=!!n})</script>''')
 for a in apps:
- s=a['slug'];email='auratorresx@gmail.com' if s=='dialsync' else 'kcorporation70@gmail.com'
+ s=a['slug'];email=a.get('email', 'auratorresx@gmail.com' if s=='dialsync' else 'kcorporation70@gmail.com')
  page(s+'/index.html',a['name'],f'''<a href="@/apps/">← All apps</a><section class="panel">{app_icon(a,True)}<p class="eyebrow">{html.escape(a['category'])}</p><h1>{html.escape(a['name'])}</h1><p>{html.escape(a['description'])}</p>{play_link(a,True)}<a class="btn secondary" href="privacy/">Privacy policy</a><p>App support: <a href="mailto:{email}">{email}</a></p></section>''')
  if a.get('policy_file'):
   source=p/a['policy_file']
