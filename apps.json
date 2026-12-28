@@ -91,5 +91,41 @@
     "icon": "https://play-lh.googleusercontent.com/0weaNk1kPFM42evrkAxWCksC6xeymqrUp3R4LNO8IA9h4c1NIfIw3vyh4UfXQhfgG0kDuzvehltZngTgy9Ppjw=w240-h480",
     "play": "",
     "policy_file": "pawbar-paid/privacy/policy.md"
+  },
+  {
+    "slug": "weather-roast",
+    "name": "Weather Roast: Desi Forecast",
+    "category": "Weather",
+    "description": "Check city forecasts, enjoy weather commentary and customise your weather host.",
+    "package": "",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "WR",
+    "policy_file": "weather-roast/privacy/policy.html"
+  },
+  {
+    "slug": "reverse-audio",
+    "name": "Reverse Audio: Voice Changer",
+    "category": "Music & Audio",
+    "description": "Record, import, reverse and edit audio with voice effects.",
+    "package": "",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "RA",
+    "policy_file": "reverse-audio/privacy/policy.html"
+  },
+  {
+    "slug": "look-check",
+    "name": "LookCheck: Outfit & Dress Code",
+    "category": "Lifestyle",
+    "description": "Check your outfit for a selected occasion using on-device image analysis.",
+    "package": "",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "LC",
+    "policy_file": "look-check/privacy/policy.html"
   }
 ]
