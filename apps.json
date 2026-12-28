@@ -140,5 +140,18 @@
     "label": "SM",
     "email": "supplierssave@gmail.com",
     "policy_file": "smallify-pro/privacy/policy.html"
+  },
+  {
+    "slug": "goldencast",
+    "name": "GoldenCast",
+    "category": "Photography",
+    "description": "Plan outdoor photoshoots with golden hour, blue hour, sun and moon positions, weather forecasts, maps and photography tools.",
+    "package": "com.photography.weather.check.photoshoot.app",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "GC",
+    "email": "kcorporation70@gmail.com",
+    "policy_file": "goldencast/privacy/policy.html"
   }
 ]
