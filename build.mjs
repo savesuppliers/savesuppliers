@@ -95,6 +95,7 @@ function render(route, title, description, body) {
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
 await cp('src/assets', 'dist/assets', { recursive: true });
+await cp('src/app-ads.txt', 'dist/app-ads.txt');
 for (const [route, title, description, body] of pages) {
   const file = join('dist', route.slice(1), route.endsWith('/') ? 'index.html' : '');
   await mkdir(dirname(file), { recursive: true });
