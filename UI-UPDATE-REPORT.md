@@ -22,3 +22,6 @@ December 30, 2026
 - Website files are prepared but not published.
 
 Deploy the repository root or the optional release/ build, not the retained demo dist/ folder.
+
+## Footer correction
+Removed the visitor-facing app-ads.txt link from all 35 public pages and future builds. The underlying app-ads.txt file and its path are unchanged.

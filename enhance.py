@@ -133,8 +133,7 @@ def enhance(file):
  elif rel=='404.html':
   main+='<p>Looking for an app or its privacy policy?</p><a class="btn secondary" href="./apps/">Browse apps</a><a class="text-link" href="./privacy/">Privacy policies</a>'
  txt=txt[:main_match.start()]+f'<main id="main-content" tabindex="-1" class="{pageclass}">{main}</main>'+txt[main_match.end():]
- # A published app-ads.txt can be reached directly as well, without changing its bytes.
- txt=txt.replace('<p>© 2026 SAVE SUPPLIERS.</p>',f'<a href="{base}app-ads.txt">app-ads.txt</a><p>© 2026 SAVE SUPPLIERS.</p>',1)
+ # Keep app-ads.txt at its original URL without adding a visitor-facing link.
  txt=txt.replace('</body>','<a class="float-top" href="#main-content" aria-label="Back to top" hidden>↑</a></body>',1)
  file.write_text(txt,encoding='utf-8')
 

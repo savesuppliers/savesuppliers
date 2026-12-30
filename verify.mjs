@@ -14,6 +14,7 @@ for(const app of appList){
 }
 for(const page of pages){
   const html=await readFile(join(root,page),'utf8');
+  assert(!/<a\b[^>]*href="[^"]*app-ads\.txt"/i.test(html),page+" displays an app-ads.txt link");
   assert(html.includes('data-ss-redesign="1"'),page+' is not using the current design');
   for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(/^(?:[a-z]+:|\/\/)/i.test(href))continue;
