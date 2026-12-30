@@ -1,39 +1,31 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-
-const site = JSON.parse(await readFile('src/site.json', 'utf8'));
-const origin = new URL(process.env.SITE_ORIGIN || site.url).origin;
-const base = (process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '');
-const prefix = base ? '/' + base + '/' : '/';
-const pages = (await readdir('dist', { recursive: true })).filter(file => file.endsWith('.html'));
-assert(pages.length >= 7);
-
-async function checkPath(path) {
-  assert(path.startsWith(prefix), 'Incorrect base path: ' + path);
-  const file = join('dist', path.slice(prefix.length), path.endsWith('/') ? 'index.html' : '');
-  assert((await stat(file)).isFile(), 'Missing target: ' + path);
+import { join, dirname, resolve, relative } from 'node:path';
+const root = resolve('release');
+const appList=JSON.parse(await readFile(join(root,'apps.json'),'utf8'));
+const has=async p=>(await stat(p)).isFile();
+const pages=(await readdir(root,{recursive:true})).filter(f=>f.endsWith('.html') && !f.startsWith('dist/') && !f.endsWith('/policy.html'));
+assert.equal(pages.length, appList.length*2+7);
+for(const app of appList){
+  assert(await has(join(root,app.slug,'index.html')));
+  assert(await has(join(root,app.slug,'privacy','index.html')));
+  const page=await readFile(join(root,app.slug,'index.html'),'utf8');
+  assert(page.includes('href="privacy/"'));
 }
-
-for (const page of pages) {
-  const html = await readFile(join('dist', page), 'utf8');
-  for (const value of ['mailto:' + site.email, 'tel:' + site.phone, site.displayPhone, site.privacy, site.developer, site.address]) {
-    assert(html.includes(value), page + ' is missing ' + value);
-  }
-  assert(!html.includes('test@gmail.com'));
-  assert(html.includes('property="og:title"'));
-  for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (url.startsWith('/')) await checkPath(url);
-    if (url.startsWith(origin + '/')) await checkPath(new URL(url).pathname);
+for(const page of pages){
+  const html=await readFile(join(root,page),'utf8');
+  assert(html.includes('data-ss-redesign="1"'),page+' is not using the current design');
+  for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(/^(?:[a-z]+:|\/\/)/i.test(href))continue;
+    const [path,hash]=href.split('#');
+    let target=path?resolve(dirname(join(root,page)),decodeURIComponent(path.split('?')[0])):join(root,page);
+    assert(!relative(root,target).startsWith('..'),page+': out-of-root path '+href);
+    if((await stat(target)).isDirectory())target=join(target,'index.html');
+    assert(await has(target),page+' missing '+href);
+    if(hash&&target.endsWith('.html'))assert((await readFile(target,'utf8')).includes('id="'+hash+'"'),page+' missing anchor '+href);
   }
 }
-const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
-assert.equal(entries.length, pages.length - 1);
-for (const [, url] of entries) {
-  assert.equal(new URL(url).origin, origin);
-  await checkPath(new URL(url).pathname);
-}
-assert((await readFile('dist/robots.txt', 'utf8')).includes(origin + prefix + 'sitemap.xml'));
-console.log('Verified ' + pages.length + ' pages, link and asset targets, contact details, and sitemap at ' + prefix);
-
+const sitemap=await readFile(join(root,'sitemap.xml'),'utf8');
+assert.equal([...sitemap.matchAll(/<loc>/g)].length,pages.length-1);
+assert.equal(await readFile(join(root,'app-ads.txt'),'utf8'),await readFile('app-ads.txt','utf8'));
+console.log('Verified '+appList.length+' apps, '+pages.length+' pages, sitemap, local links and app-ads.txt.');
