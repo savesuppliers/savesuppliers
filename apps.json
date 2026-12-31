@@ -153,5 +153,18 @@
     "label": "GC",
     "email": "kcorporation70@gmail.com",
     "policy_file": "goldencast/privacy/policy.html"
+  },
+  {
+    "slug": "mobile-data-checker",
+    "name": "Mobile Data Checker",
+    "category": "Tools",
+    "description": "Monitor mobile and Wi-Fi data usage, track per-app consumption and manage SIM-specific data bundles.",
+    "package": "",
+    "privacy": "",
+    "icon": "",
+    "play": "",
+    "label": "MD",
+    "email": "kcorporation70@gmail.com",
+    "policy_file": "mobile-data-checker/privacy/policy.html"
   }
 ]
